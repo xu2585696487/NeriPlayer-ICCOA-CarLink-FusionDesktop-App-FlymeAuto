@@ -1,3 +1,40 @@
+# 本 Fork 说明
+
+> [!NOTE]
+> 本仓库是 [cwuom/NeriPlayer](https://github.com/cwuom/NeriPlayer) 的**公开 Fork**，仅用于个人实验：尝试让 NeriPlayer 在搭载 **LYNK Flyme Auto** 的车机上，通过 **ICCOA CarLink** 进入 **OPPO Car+ 融合桌面**。
+>
+> 本项目不是腾讯/QQ 音乐官方应用，与腾讯、OPPO/一加、领克、魅族均无关联。
+
+## 作用
+
+- 用于 **ICCOA 车机互联在融合桌面中加入应用**：让 NeriPlayer 以“QQ 音乐普通版”的包名进入 OPPO Car+ 的投屏应用管理/融合桌面候选，并在 **Flyme Auto 系统车机**的 ICCOA CarLink 融合桌面里打开 NeriPlayer。
+- **适用范围**：一加 Ace 5 至尊版（ColorOS / OPPO Car+）+ 2027 款领克 03 Halo+（LYNK Flyme Auto 车机，ICCOA CarLink）。仓库所有者已在该组合实测可用；其他手机、系统版本或车机不保证有效。
+
+## 功能实现原理
+
+1. 上游 NeriPlayer 是原生 Android 音频播放器；本 Fork 不修改播放器业务代码。
+2. OPPO Car+ 通过包名识别已适配的音乐应用（本方案对应“QQ 音乐普通版”）。本 Fork 在 `app/build.gradle.kts` 中把 `applicationId` 从 `moe.ouom.neriplayer` 改为 `com.tencent.qqmusic`。
+3. 同时把 `app/src/main/res/xml/shortcuts.xml` 中 4 处 `android:targetPackage` 同步改为 `com.tencent.qqmusic`，避免桌面长按快捷方式继续指向旧包名。
+4. 保留原 `namespace`、类名、Launcher Activity、MediaBrowserService 和全部播放功能；使用自有密钥签名构建 release APK，**不伪造 QQ 音乐签名**。Car+ 按包名匹配到该条目后，把 NeriPlayer 作为候选应用显示或启动，从而尝试加入融合桌面。
+5. 不包含 QQ 音乐的源码、图标或资源；应用名称和图标仍为 NeriPlayer。
+
+## 使用限制与风险
+
+- 这是包名兼容性实验，不是官方适配；Car+ 或系统更新后可能失效，能否显示/启动需以实车测试为准。
+- 与官方 QQ 音乐普通版共用包名、签名不同，二者不能共存；安装前必须确认手机未安装官方 QQ 音乐。不要卸载手机自带音乐或网易云音乐。
+- 应用数据、权限、登录态不继承自官方 NeriPlayer；官方应用内更新无法覆盖这个包，升级需要重新构建并安装。
+- 仅用于个人学习与测试；请遵守所在地法律和平台条款，由此产生的风险由使用者自行承担。
+
+## AI 声明
+
+仓库拥有者不具备任何代码能力；本 Fork 中所有代码和文档均由 AI 生成，拥有者未手工编写或逐行审核。
+
+## 许可证
+
+上游 NeriPlayer 使用 GPL-3.0，本 Fork 继续按 GPL-3.0 发布，详见根目录 `LICENSE`。
+
+---
+
 <div align="center">
 
 [English](./README_EN.md) | 中文 | [Türkçe](./README_TR.md)
