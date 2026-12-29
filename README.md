@@ -1,14 +1,14 @@
 # 本 Fork 说明
 
 > [!NOTE]
-> 本仓库是 [cwuom/NeriPlayer](https://github.com/cwuom/NeriPlayer) 的**公开 Fork**，仅用于个人实验：尝试让 NeriPlayer 在搭载 **LYNK Flyme Auto** 的车机上，通过 **ICCOA CarLink** 进入 **OPPO Car+ 融合桌面**。
+> 本仓库是 [cwuom/NeriPlayer](https://github.com/cwuom/NeriPlayer) 的**公开 Fork**，仅用于个人实验：尝试让 NeriPlayer 在搭载 **Flyme Auto** 的车机上，通过 **ICCOA CarLink** 进入 **OPPO Car+ 融合桌面**。
 >
 > 本项目不是腾讯/QQ 音乐官方应用，与腾讯、OPPO/一加、领克、魅族均无关联。
 
 ## 作用
 
 - 用于 **ICCOA 车机互联在融合桌面中加入应用**：让 NeriPlayer 以“QQ 音乐普通版”的包名进入 OPPO Car+ 的投屏应用管理/融合桌面候选，并在 **Flyme Auto 系统车机**的 ICCOA CarLink 融合桌面里打开 NeriPlayer。
-- **适用范围**：一加 Ace 5 至尊版（ColorOS / OPPO Car+）+ 2027 款领克 03 Halo+（LYNK Flyme Auto 车机，ICCOA CarLink）。仓库所有者已在该组合实测可用；其他手机、系统版本或车机不保证有效。
+- **适用范围**：安卓系统手机；Flyme Auto 系统车机。仓库所有者已实测可用；其他系统版本或车机不保证有效。
 
 ## 功能实现原理
 
